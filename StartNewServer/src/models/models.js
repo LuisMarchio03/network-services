@@ -256,6 +256,36 @@ const UserComputerSchema = new mongoose.Schema({
 
 const UserComputer = mongoose.model('UserComputer', UserComputerSchema);
 
+/**
+ * Modelo Session
+ *
+ * Sessões de clientes registradas pelo seed (setup.js) e expostas por mongo.js.
+ * Campos espelham os dados de seed: clientId, sessionToken, createdAt,
+ * expiresAt e machineId.
+ */
+const SessionSchema = new mongoose.Schema({
+    clientId: {
+        type: String,
+        required: true,
+    },
+    sessionToken: {
+        type: String,
+        required: true,
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+    },
+    expiresAt: {
+        type: Date,
+    },
+    machineId: {
+        type: String,
+    },
+});
+
+const Session = mongoose.model('Session', SessionSchema);
+
 module.exports = {
     Dhcp,
     Dns,
@@ -267,4 +297,5 @@ module.exports = {
     LdapServer,
     LogServer,
     UserComputer,
+    Session,
 };
