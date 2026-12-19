@@ -1,5 +1,5 @@
 # Usar uma imagem base do Node.js
-FROM node:20
+FROM node:22
 
 # Criar diretório de trabalho
 WORKDIR /usr/src/app

@@ -14,10 +14,7 @@ const {
 } = require('../models/models'); // Ajuste o caminho se necessário
 
 // Conexão com o MongoDB
-mongoose.connect('mongodb://localhost:27017/mydb', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-}).then(() => {
+mongoose.connect('mongodb://localhost:27017/mydb').then(() => {
     console.log('Conectado ao MongoDB');
 }).catch(err => {
     console.error('Erro ao conectar ao MongoDB:', err);

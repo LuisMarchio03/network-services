@@ -99,7 +99,7 @@ async function run() {
         const DhcpJSON = createDhcp(numeroDeRegistros);
 
         // Conectando ao cliente MongoDB via Mongoose
-        await mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true });
+        await mongoose.connect(uri);
 
         // Gera N registros DHCP como documentos reais (não string JSON)
         const dhcpDocs = JSON.parse(DhcpJSON).concat(dataToInsert.dhcpEntries);
